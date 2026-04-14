@@ -43,7 +43,7 @@ const Header = () => {
               </li>
             </ul>
           </div>
-          <NavLink to="" className="btn btn-ghost text-xl">daisyUI</NavLink>
+          <NavLink to="/users" className="btn btn-ghost text-xl">Rumbling</NavLink>
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">

@@ -19,3 +19,10 @@ const Root = () => {
 };
 
 export default Root;
+
+
+/**
+ * 1. use: userPromise > Suspense > Promise > use(usersPromise)
+ * 2. [ lesser used these days, <react-19 way of calling api ]  useState + useEffect (()=>{},[])
+ * 3. Load data before router component is rendered
+ */ 
