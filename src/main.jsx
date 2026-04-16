@@ -13,16 +13,16 @@ import Users from "./components/1_Root/1.0_Users/1.0_Users.jsx";
 import Cart from "./components/1_Root/1.5_Cart/1.5_Cart.jsx";
 import User from "./components/1_Root/1.0_Users/1.0.2_User.jsx";
 import UserDetails from "./components/1_Root/1.0_Users/1.0.1_UserDetails.jsx";
+import HydrateFallback from "./components/1_Root/0.1_HydrateFallback.jsx";
+import Quotes from "./1.4_Quotes/1.4_Quotes.jsx";
+import Quote from "./1.4_Quotes/1.4.1_SingleQuotes/1.4.1_SingleQuotes.jsx";
+import QuoteDetail from "./1.4_Quotes/1.4.1_SingleQuotes/1.4.2_QuoteDetail.jsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
-    HydrateFallback: () => (
-      <div className="flex h-screen w-screen items-center justify-center">
-        <span className="loading loading-infinity loading-lg"></span>
-      </div>
-    ),
+    HydrateFallback: HydrateFallback,
     children: [
       { index: true, Component: Home },
       {
@@ -45,8 +45,18 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "",
-        loader: async () => {},
+        path: "/quotes",
+        loader: async () => await fetch(`https://dummyjson.com/quotes`),
+        Component: Quotes,
+        errorElement: (
+          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">
+            Aw crap!
+          </span>
+        ),
+      },
+      {
+        path: "/quotes/:quoteId",
+        Component: QuoteDetail,
         errorElement: (
           <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">
             Aw crap!

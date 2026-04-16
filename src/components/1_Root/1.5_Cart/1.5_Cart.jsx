@@ -9,13 +9,13 @@ const xUser = userPromise();
 
 const Cart = () => {
   const { carts } = useLoaderData();
-  console?.dir(carts);
+//   console?.dir(carts);
 
   //   let [count, setCount] = useState(0);
 
   const { users } = use(xUser);
-  console.dir(users);
-  users.find((user) => console.log(user));
+//   console.dir(users);
+//   users.find((user) => console.log(user));
   return (
     <div>
       {carts.map(({ userId, products }) => {

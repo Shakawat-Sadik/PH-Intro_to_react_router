@@ -1,5 +1,5 @@
 import React from "react";
-import "./1.1_Header.css"
+import "./1.1_Header.css";
 import { NavLink } from "react-router";
 
 const Header = () => {
@@ -46,7 +46,9 @@ const Header = () => {
               </li>
             </ul>
           </div>
-          <NavLink to="/users" className="btn btn-ghost text-xl">Rumbling</NavLink>
+          <NavLink to="/users" className="btn btn-ghost text-xl">
+            Rumbling
+          </NavLink>
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
@@ -55,7 +57,9 @@ const Header = () => {
             </li>
             <li>
               <details>
-                <summary><NavLink to="/mobiles">Phones</NavLink></summary>
+                <summary>
+                  <NavLink to="/mobiles">Phones</NavLink>
+                </summary>
                 <ul className="p-2 bg-base-100 w-40 z-1">
                   <li>
                     <NavLink to="">Pre-Android Phones</NavLink>
@@ -64,16 +68,20 @@ const Header = () => {
                     <NavLink to="">Android Phones</NavLink>
                   </li>
                 </ul>
-
               </details>
             </li>
             <li>
               <NavLink to="/laptops">Laptops</NavLink>
             </li>
+            <li>
+              <NavLink to="/quotes">Quotes</NavLink>
+            </li>
           </ul>
         </div>
         <div className="navbar-end">
-          <NavLink to={`/cart`} className="btn btn-soft">Cart for users</NavLink>
+          <NavLink to={`/cart`} className="btn btn-soft">
+            Cart for users
+          </NavLink>
         </div>
       </div>
       <h1>We'll be headstarting about my life from here</h1>
