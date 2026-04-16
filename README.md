@@ -43,9 +43,10 @@ anonymous()
         2: Global {window: Window, self: Window, document: document, name: '', location: Location, …}
 ```
 
-# React Router Concepts
+## React Router Concepts
 
-## Hooks
+### Hooks
+
 Hooks are functions provided by React Router to interact with the routing system.
 
 1. **`useLoaderData`**:  
@@ -66,7 +67,8 @@ Hooks are functions provided by React Router to interact with the routing system
 
 ---
 
-## Components
+### Components
+
 Components are React elements provided by React Router to define and manage routes.
 
 1. **`createBrowserRouter`**:  
@@ -95,7 +97,8 @@ Components are React elements provided by React Router to define and manage rout
 
 ---
 
-## Route Configuration Properties
+### Route Configuration Properties
+
 These are properties used in route definitions to configure the behavior of routes.
 
 1. **`path`**:  
