@@ -39,29 +39,45 @@ const router = createBrowserRouter([
         loader: async () => await fetch(`https://dummyjson.com/users`), //No use or .json() needed
         Component: Users,
         errorElement: (
-          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">Aw crap!</span>
+          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">
+            Aw crap!
+          </span>
         ),
       },
       {
-        path: "", loader: async () => {},
+        path: "",
+        loader: async () => {},
         errorElement: (
-          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">Aw crap!</span>
+          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">
+            Aw crap!
+          </span>
         ),
       },
       {
-        path: "cart", loader: async() => await fetch(`http://dummyjson.com/carts/`), Component: Cart
+        path: "cart",
+        loader: async () => await fetch(`http://dummyjson.com/carts/`),
+        Component: Cart,
+        errorElement: (
+          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">
+            Aw crap!
+          </span>
+        ),
       },
       {
-        path: "cart/:cartId", loader: (async({ params }) => await fetch(`http://dummyjson.com/carts/${params.userId}`)), Component: Cart
+        path: "cart/:cartId",
+        loader: async ({ params }) => await fetch(`http://dummyjson.com/carts/${params.userId}`),
+        Component: Cart,
       },
       {
-        path: "users/:userId",  //Route defined for "users/..."
+        path: "users/:userId", //Route defined for "users/..."
         loader: async ({ params }) => {
           return await fetch(`https://dummyjson.com/users/${params.userId}`);
         },
         Component: UserDetails,
         errorElement: (
-          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">Aw crap!</span>
+          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">
+            Aw crap!
+          </span>
         ),
       },
     ],

@@ -7,9 +7,9 @@ import Sidebar from "./1.3_Sidebar/1.3_Sidebar";
 
 const Root = () => {
   return (
-    <div className="flex flex-col items-center justify-center space-y-12">
+    <div className="flex flex-col items-center space-y-12">
       <Header></Header>
-      <div className="grid grid-cols-[auto_auto]">
+      <div className="grid grid-cols-[auto_auto] gap-8">
         <Sidebar></Sidebar>
         <Outlet></Outlet>
       </div>
