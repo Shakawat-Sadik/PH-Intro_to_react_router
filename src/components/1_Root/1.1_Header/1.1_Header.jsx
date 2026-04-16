@@ -80,7 +80,7 @@ const Header = () => {
         </div>
         <div className="navbar-end">
           <NavLink to={`/cart`} className="btn btn-soft">
-            Cart for users
+            Cart of users
           </NavLink>
         </div>
       </div>

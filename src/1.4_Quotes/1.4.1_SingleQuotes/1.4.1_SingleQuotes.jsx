@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const Quote = ({ xQuote }) => {
   const { id, quote, author } = xQuote;
@@ -15,8 +15,7 @@ const Quote = ({ xQuote }) => {
             <span className="pr-10 text-amber-400"> - {author}</span>
           </p>
         </div>
-        <Link to={`/quotes/${id}`}>
-          <button className="btn btn-soft btn-accent">watch this one</button>
+        <Link to={`/quotes/${id}`} className="btn btn-soft btn-accent">watch this one
         </Link>
       </div>
     </div>

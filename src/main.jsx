@@ -17,6 +17,7 @@ import HydrateFallback from "./components/1_Root/0.1_HydrateFallback.jsx";
 import Quotes from "./1.4_Quotes/1.4_Quotes.jsx";
 import Quote from "./1.4_Quotes/1.4.1_SingleQuotes/1.4.1_SingleQuotes.jsx";
 import QuoteDetail from "./1.4_Quotes/1.4.1_SingleQuotes/1.4.2_QuoteDetail.jsx";
+import PreCart from "./components/1_Root/1.5_Cart/1.5.2_PreCart.jsx";
 
 const router = createBrowserRouter([
   {
@@ -55,7 +56,8 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "/quotes/:quoteId",
+        path: "quotes/:quoteId",
+        loader: async({params}) => {return await fetch(`https://dummyjson.com/quotes/${params.quoteId}`)},
         Component: QuoteDetail,
         errorElement: (
           <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">
@@ -65,7 +67,7 @@ const router = createBrowserRouter([
       },
       {
         path: "cart",
-        loader: async () => await fetch(`http://dummyjson.com/carts/`),
+        loader: async () => await fetch(`https://dummyjson.com/carts/`),
         Component: Cart,
         errorElement: (
           <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">
@@ -75,8 +77,13 @@ const router = createBrowserRouter([
       },
       {
         path: "cart/:cartId",
-        loader: async ({ params }) => await fetch(`http://dummyjson.com/carts/${params.userId}`),
-        Component: Cart,
+        loader: async ({ params }) => await fetch(`https://dummyjson.com/carts/${params.cartId}`),
+        Component: PreCart,
+        errorElement: (
+          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">
+            Aw crap!
+          </span>
+        ),
       },
       {
         path: "users/:userId", //Route defined for "users/..."

@@ -1,16 +1,44 @@
-# React + Vite
+# React Router Hooks Overview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## `useNavigation`
 
-Currently, two official plugins are available:
+This hook provides information about the current navigation state, including form actions, data, and location. It is useful for tracking the progress of navigation events.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+`console.log(useNavigation)`
 
-## React Compiler
+```chromeDevTool
+Object
+    formAction: undefined
+    formData: undefined
+    formEncType: undefined
+    formMethod: undefined
+    json: undefined
+    location: undefined
+    state: "idle"
+    text: undefined
+    [[Prototype]]: Object
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## `useNavigate``useNavigate`
 
-## Expanding the ESLint configuration
+This hook returns a function that allows you to programmatically navigate to different routes. It is commonly used for redirecting users after certain actions or events.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+`console.log(useNavigate)`
+
+```chromeDevTool
+anonymous()
+    length: 1
+    name: ""
+    arguments: (...)
+    caller: (...)
+    [[FunctionLocation]]: react-router.js?v=14827eed:4216
+    [[Prototype]]: AsyncFunction
+        constructor: ƒ AsyncFunction()
+        Symbol(Symbol.toStringTag): "AsyncFunction"
+        arguments: (...)caller: (...)
+        [[Prototype]]: ƒ ()
+    [[Scopes]]: Scopes[3]
+        0: Closure (useNavigateStable) {router: {…}, id: '0-3', activeRef: {…}}
+        1: Module {isRedirectStatusCode: ƒ, normalizeNavigateOptions: ƒ, isModifiedEvent: ƒ, encodeViaTurboStream: ƒ, decode: ƒ, …}
+        2: Global {window: Window, self: Window, document: document, name: '', location: Location, …}
+```

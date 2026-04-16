@@ -11,7 +11,7 @@ const User = ({ oneOfUsers }) => {
       </div>
     );
   }
-  const u = oneOfUsers; //whatever object it receives from the parameter. I can send an object through prop from where I import the `User` component, that can be `0` or `1.0.1_UserDetails.jsx`. Point to be noted, the 
+  const u = oneOfUsers; // whatever object it receives from the parameter. I can send the object through prop from where I imported the `User` component, that can be `0` or `1.0.1_UserDetails.jsx`. Point to be noted, the `User` component is designed to display individual user details dynamically.
   return (
     <div className="flex flex-col">
       <h3 className="text-2xl grid grid-cols-[1fr_auto_1fr] items-center gap-4 w-full mx-auto">
@@ -27,8 +27,6 @@ const User = ({ oneOfUsers }) => {
             <strong className="text-right">{keyName}</strong>
             <span className="text-center px-1">:</span>
             <span className="text-left">{String(u[keyName])}</span>
-            {/* {console.log(u.id)} */}
-            {/* {console.log(String(u[keyName]))} */}
           </li>
         )}
       </ul>

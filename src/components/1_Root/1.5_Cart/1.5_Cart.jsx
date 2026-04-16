@@ -16,6 +16,7 @@ const Cart = () => {
   const { users } = use(xUser);
 //   console.dir(users);
 //   users.find((user) => console.log(user));
+
   return (
     <div>
       {carts.map(({ userId, products }) => {
@@ -24,7 +25,7 @@ const Cart = () => {
         return (
           <div key={userId}>
             <h2>
-              {matchedUser?.firstName} {matchedUser?.lastName} bought this cart!
+              Customer : {matchedUser?.firstName} {matchedUser?.lastName}
             </h2>
             <div className="table-container mt-2 mb-4 pb-4 w-full flex flex-col items-center">
               <table className="table table-hover w-full max-w-4xl text-left border">
