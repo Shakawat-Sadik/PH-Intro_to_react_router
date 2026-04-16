@@ -19,7 +19,7 @@ Object
     [[Prototype]]: Object
 ```
 
-## `useNavigate``useNavigate`
+## `useNavigate`
 
 This hook returns a function that allows you to programmatically navigate to different routes. It is commonly used for redirecting users after certain actions or events.
 
