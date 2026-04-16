@@ -9,11 +9,20 @@ import Phones from "./components/1_Root/1.1_Header/1.1.2_Mobile_Phones/1.1.2_Mob
 import Laptops from "./components/1_Root/1.1_Header/1.1.3_Laptops/1.1.3_Laptops.jsx";
 import PreAndroidPhones from "./components/1_Root/1.1_Header/1.1.2_Mobile_Phones/1.1.2.1_Pre-Android_Phones/1.1.2.1_Pre-Android_Phones.jsx";
 import AndroidPhones from "./components/1_Root/1.1_Header/1.1.2_Mobile_Phones/1.1.2.2_Android_Phones/1.1.2.2_Android_Phones.jsx";
+import Users from "./components/1_Root/1.0_Users/1.0_Users.jsx";
+import Cart from "./components/1_Root/1.5_Cart/1.5_Cart.jsx";
+import User from "./components/1_Root/1.0_Users/1.0.2_User.jsx";
+import UserDetails from "./components/1_Root/1.0_Users/1.0.1_UserDetails.jsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
+    HydrateFallback: () => (
+      <div className="flex h-screen w-screen items-center justify-center">
+        <span className="loading loading-infinity loading-lg"></span>
+      </div>
+    ),
     children: [
       { index: true, Component: Home },
       {
@@ -25,6 +34,36 @@ const router = createBrowserRouter([
         ],
       },
       { path: "laptops", Component: Laptops },
+      {
+        path: "users",
+        loader: async () => await fetch(`https://dummyjson.com/users`), //No use or .json() needed
+        Component: Users,
+        errorElement: (
+          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">Aw crap!</span>
+        ),
+      },
+      {
+        path: "", loader: async () => {},
+        errorElement: (
+          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">Aw crap!</span>
+        ),
+      },
+      {
+        path: "cart", loader: async() => await fetch(`http://dummyjson.com/carts/`), Component: Cart
+      },
+      {
+        path: "cart/:cartId", loader: (async({ params }) => await fetch(`http://dummyjson.com/carts/${params.userId}`)), Component: Cart
+      },
+      {
+        path: "users/:userId",  //Route defined for "users/..."
+        loader: async ({ params }) => {
+          return await fetch(`https://dummyjson.com/users/${params.userId}`);
+        },
+        Component: UserDetails,
+        errorElement: (
+          <span className="w-full text-transparent bg-clip-text bg-linear-90 from-[#2C5F2D] to-[#FFE77A]">Aw crap!</span>
+        ),
+      },
     ],
   },
   {

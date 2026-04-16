@@ -41,6 +41,9 @@ const Header = () => {
               <li>
                 <NavLink to="/laptops">Laptops</NavLink>
               </li>
+              <li>
+                <NavLink to="/quotes">Quotes</NavLink>
+              </li>
             </ul>
           </div>
           <NavLink to="/users" className="btn btn-ghost text-xl">Rumbling</NavLink>
@@ -70,7 +73,7 @@ const Header = () => {
           </ul>
         </div>
         <div className="navbar-end">
-          <NavLink to="" className="btn">Button</NavLink>
+          <NavLink to={`/cart`} className="btn btn-soft">Cart for users</NavLink>
         </div>
       </div>
       <h1>We'll be headstarting about my life from here</h1>
